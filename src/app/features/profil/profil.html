@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container-mobile">
+  <div class="card">
+    <div class="page-header">
+      <h2>Mon profil</h2>
+      <a routerLink="/dashboard" class="back-link">Retour</a>
+    </div>
+
+    @if (user) {
+      <form (ngSubmit)="save()">
+        <label for="fullName">Nom et Prénoms</label>
+        <input id="fullName" type="text" [(ngModel)]="form.fullName" name="fullName" required />
+
+        <label for="username">Nom d'utilisateur</label>
+        <input id="username" type="text" [(ngModel)]="form.username" name="username" required />
+
+        <label for="gender">Sexe</label>
+        <select id="gender" [(ngModel)]="form.gender" name="gender">
+          <option value="F">Féminin</option>
+          <option value="M">Masculin</option>
+        </select>
+
+        <label for="phone">Numéro de téléphone</label>
+        <input id="phone" type="tel" [(ngModel)]="form.phone" name="phone" required />
+
+        @if (message) {
+          <p class="msg-success">{{ message }}</p>
+        }
+        @if (error) {
+          <p class="msg-error">{{ error }}</p>
+        }
+
+        <button type="submit" class="btn-primary action-btn">Modifier mes informations</button>
+      </form>
+
+      <button type="button" class="btn-secondary action-btn" (click)="logout()">
+        Se déconnecter
+      </button>
+
+      <button type="button" class="btn-danger" (click)="deleteProfile()">
+        Supprimer mes informations
+      </button>
+    }
+  </div>
+</div>
+</body>
+</html>

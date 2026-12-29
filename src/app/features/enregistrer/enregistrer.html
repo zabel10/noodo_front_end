@@ -1,0 +1,93 @@
+<div class="container-mobile">
+  <div class="card section-card">
+    <div class="page-header">
+      <h2>Enregistrer</h2>
+      <a routerLink="/dashboard" class="back-link">Retour</a>
+    </div>
+
+    <div class="choice-grid">
+      <button
+        type="button"
+        class="choice-btn"
+        [class.active]="mode === 'list'"
+        (click)="switchToList()"
+      >
+        <i class="fa-solid fa-newspaper"></i> Mes enregistrements
+      </button>
+      <button
+        type="button"
+        class="choice-btn"
+        [class.active]="mode === 'form'"
+        (click)="mode = 'form'"
+      >
+        <i class="fa-solid fa-plus"></i> Nouvel enregistrement
+      </button>
+    </div>
+  </div>
+
+  @if (feedback) {
+          <p class="msg-success">{{ feedback }}</p>
+        }
+
+  @if (mode === 'form') {
+    <div class="card">
+      <form (ngSubmit)="submitRecord()">
+        <label for="type">Statut / Type</label>
+        <select id="type" [(ngModel)]="type" name="type">
+          <option value="vente">Vendu</option>
+          <option value="achat">Acheté</option>
+        </select>
+
+        <label for="productName">Nom du produit</label>
+        <input
+          id="productName"
+          type="text"
+          [(ngModel)]="productName"
+          name="productName"
+          placeholder="Ex : Riz, Savon..."
+          required
+        />
+
+        <label for="price">Prix (FCFA)</label>
+        <input id="price" type="number" [(ngModel)]="price" name="price" min="1" required />
+
+        <label for="date">Date</label>
+        <input id="date" type="date" [(ngModel)]="date" name="date" required />
+
+        <label for="counterpartyName">
+          {{ type === 'vente' ? "Nom et prénom de l'acheteur" : 'Nom et prénom du vendeur' }}
+        </label>
+        <input
+          id="counterpartyName"
+          type="text"
+          [(ngModel)]="counterpartyName"
+          name="counterpartyName"
+          required
+        />
+
+        <button type="submit" class="btn-primary submit-btn">Enregistrer</button>
+      </form>
+    </div>
+  } @else {
+    <div class="card summary-card">
+      <strong>Total dépenses (30 jours) :</strong> {{ totalExpenses | number:'1.0-0' }} FCFA
+    </div>
+
+    @if (records30Days.length === 0) {
+      <div class="card">Aucun enregistrement sur les 30 derniers jours.</div>
+    } @else {
+      @for (item of records30Days; track item.id) {
+        <div class="card record-card">
+          <div class="record-head">
+            <span>{{ item.productName }}</span>
+            <span>{{ item.type === 'vente' ? 'Vendu' : 'Acheté' }}</span>
+          </div>
+          <div class="record-price">{{ item.price | number:'1.0-0' }} FCFA</div>
+          <div class="record-meta">
+            {{ item.type === 'vente' ? 'Acheteur' : 'Vendeur' }} : {{ item.counterpartyName }} • {{ item.date }}
+          </div>
+        </div>
+      }
+    }
+  }
+</div>

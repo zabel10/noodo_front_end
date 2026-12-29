@@ -1,0 +1,131 @@
+<div class="container-mobile">
+  <div class="card section-card">
+    <div class="page-header">
+      <h2>Épargne (Nœud)</h2>
+      <a routerLink="/dashboard" class="back-link">Retour</a>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn" [class.active]="tab === 'list'" (click)="openList()">
+        Mes épargnes
+      </button>
+      <button type="button" class="tab-btn" [class.active]="tab === 'create'" (click)="tab = 'create'">
+        Faire une épargne
+      </button>
+    </div>
+  </div>
+
+  @if (feedback) {
+    <div class="card alert-success">{{ feedback }}</div>
+  }
+  @if (error) {
+    <div class="card alert-error">{{ error }}</div>
+  }
+
+  @if (tab === 'create') {
+    <div class="card">
+      <form (ngSubmit)="createSaving()">
+        <label for="kind">Type d'épargne</label>
+        <select id="kind" [(ngModel)]="kind" name="kind">
+          <option value="cotisation">Cotisation</option>
+          <option value="depense">Épargne pour dépense</option>
+        </select>
+
+        <label for="name">Nom de l'épargne</label>
+        <input
+          id="name"
+          type="text"
+          [(ngModel)]="name"
+          name="name"
+          placeholder="Ex : Tontine marché, Rentrée..."
+          required
+        />
+
+        <label for="targetAmount">Montant voulu (FCFA)</label>
+        <input id="targetAmount" type="number" [(ngModel)]="targetAmount" name="targetAmount" min="1" required />
+
+        <label for="startDate">Date de début</label>
+        <input id="startDate" type="date" [(ngModel)]="startDate" name="startDate" required />
+
+        @if (kind === 'cotisation') {
+          <label for="endDate">Date de fin (optionnelle si montant total défini)</label>
+          <input id="endDate" type="date" [(ngModel)]="endDate" name="endDate" />
+
+          <label for="initialAmount">Montant à déposer (dépôt initial optionnel)</label>
+          <input id="initialAmount" type="number" [(ngModel)]="initialAmount" name="initialAmount" min="0" />
+        } @else {
+          <label for="recipient">À qui envoyé (bénéficiaire / fournisseur)</label>
+          <input id="recipient" type="text" [(ngModel)]="recipient" name="recipient" placeholder="Nom ou numéro" required />
+
+          <label for="initialAmountDep">Montant ajouté (dépôt initial optionnel)</label>
+          <input id="initialAmountDep" type="number" [(ngModel)]="initialAmount" name="initialAmount" min="0" />
+        }
+
+        <button type="submit" class="btn-primary submit-btn">Créer l'épargne</button>
+      </form>
+    </div>
+  } @else {
+    @if (savings.length === 0) {
+      <div class="card">Aucune épargne enregistrée pour le moment.</div>
+    }
+
+    @for (item of savings; track item.id) {
+      <div class="card saving-card">
+        <div class="row-head" (click)="toggleExpand(item.id)">
+          <div>
+            <div class="saving-name">{{ item.name }}</div>
+            <div class="saving-meta">
+              {{ item.kind === 'cotisation' ? 'Cotisation' : 'Épargne pour dépense' }}
+              @if (item.recipient) { • Pour : {{ item.recipient }} }
+            </div>
+          </div>
+          <span class="status-pill" [class.done]="isCompleted(item)">
+            {{ isCompleted(item) ? 'À terme' : 'En cours' }}
+          </span>
+        </div>
+
+        <div class="saving-amount">
+          {{ totalSaved(item) | number:'1.0-0' }} / {{ item.targetAmount | number:'1.0-0' }} FCFA
+        </div>
+        @if (item.endDate) {
+          <div class="saving-end">Fin prévue : {{ item.endDate }}</div>
+        }
+
+        <div class="add-row">
+          <input
+            type="number"
+            min="1"
+            placeholder="Ajouter un montant"
+            [(ngModel)]="addAmounts[item.id]"
+            [name]="'add-' + item.id"
+            class="add-input"
+          />
+          <button type="button" class="btn-secondary add-btn" (click)="addMoney(item.id)">
+            Ajouter
+          </button>
+        </div>
+
+        @if (expandedId === item.id) {
+          <div class="history-box">
+            <strong>Montants déposés :</strong>
+            @if (item.contributions.length === 0) {
+              <p class="empty-note">Aucun dépôt pour l'instant.</p>
+            } @else {
+              <ul class="contrib-list">
+                @for (c of item.contributions; track c.id) {
+                  <li>{{ c.amount | number:'1.0-0' }} FCFA — {{ c.date }} @if (c.note) { ({{ c.note }}) }</li>
+                }
+              </ul>
+            }
+          </div>
+        }
+
+        @if (isCompleted(item)) {
+          <button type="button" class="btn-delete" (click)="removeSaving(item.id)">
+            Supprimer (arrivée à terme)
+          </button>
+        }
+      </div>
+    }
+  }
+</div>

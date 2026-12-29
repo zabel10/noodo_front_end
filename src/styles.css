@@ -1,0 +1,71 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  --noodo-orange: #FF7900;       /* Boutons d'action, montants clés */
+  --noodo-navy: #14305C;         /* Titres, fond du logo, texte sur orange */
+  --noodo-royal: #1D4E9E;        /* Bleu secondaire */
+  --noodo-cream: #FFF4E6;        /* Fond clair */
+  --noodo-text: #1F2937;         /* Texte principal */
+  --noodo-white: #FFFFFF;
+  --noodo-danger: #DC2626;
+  --noodo-success: #16A34A;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--noodo-cream);
+  color: var(--noodo-text);
+  line-height: 1.4;
+  min-height: 100vh;
+}
+
+/* Bouton principal orange avec texte bleu nuit pour la lisibilité */
+.btn-primary {
+  width: 100%;
+  min-height: 52px;
+  background-color: var(--noodo-orange);
+  color: var(--noodo-navy);
+  font-weight: 700;
+  font-size: 1.05rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  padding: 12px 18px;
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  width: 100%;
+  min-height: 48px;
+  background-color: var(--noodo-navy);
+  color: var(--noodo-white);
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  padding: 10px 16px;
+}
+
+.card {
+  background: var(--noodo-white);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(20, 48, 92, 0.08);
+}
+
+.container-mobile {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+}

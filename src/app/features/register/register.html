@@ -1,0 +1,47 @@
+<div class="container-mobile auth-wrapper">
+  <div class="card auth-card">
+    <div class="logo-box">NOODO</div>
+
+    <form (ngSubmit)="onSubmit()">
+      <label for="fullName">Nom et Prénoms :</label>
+      <input id="fullName" name="fullName" type="text" [(ngModel)]="fullName" required />
+
+      <label for="username">Nom d'utilisateur :</label>
+      <input id="username" name="username" type="text" [(ngModel)]="username" required />
+
+      <label for="gender">Sexe :</label>
+      <select id="gender" name="gender" [(ngModel)]="gender" required>
+        <option value="F">Féminin</option>
+        <option value="M">Masculin</option>
+      </select>
+
+      <label for="phone">Numéro de téléphone :</label>
+      <input id="phone" name="phone" type="tel" [(ngModel)]="phone" placeholder="Ex : 70000000" required />
+
+      <label for="password">Mot de passe :</label>
+      <input id="password" name="password" type="password" [(ngModel)]="password" required />
+
+      <label for="confirmPassword">Confirmer le mot de passe :</label>
+      <input
+        id="confirmPassword"
+        name="confirmPassword"
+        type="password"
+        [(ngModel)]="confirmPassword"
+        required
+      />
+
+      @if (errorMessage) {
+        <p class="error-msg">{{ errorMessage }}</p>
+      }
+      @if (successMessage) {
+        <p class="success-msg">{{ successMessage }}</p>
+      }
+
+      <button type="submit" class="btn-primary">Créer</button>
+    </form>
+
+    <p class="switch-link">
+      Déjà un compte ? <a routerLink="/login">Se connecter</a>
+    </p>
+  </div>
+</div>

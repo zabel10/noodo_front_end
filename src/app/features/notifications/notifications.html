@@ -1,0 +1,20 @@
+<div class="container-mobile">
+  <div class="card">
+    <div class="page-header">
+      <h2>Notifications</h2>
+      <a routerLink="/dashboard" class="back-link">Retour</a>
+    </div>
+
+    @if (notifications.length === 0) {
+      <p>Aucune notification pour le moment.</p>
+    } @else {
+      @for (n of notifications; track n.id) {
+        <div class="card notif-card">
+          <strong>{{ n.title }}</strong>
+          <p class="notif-msg">{{ n.message }}</p>
+          <small class="notif-date">{{ n.date }}</small>
+        </div>
+      }
+    }
+  </div>
+</div>

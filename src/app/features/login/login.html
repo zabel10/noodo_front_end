@@ -1,0 +1,37 @@
+<div class="container-mobile auth-wrapper">
+  <div class="card auth-card">
+    <div class="logo-box">NOODO</div>
+
+    <form (ngSubmit)="onSubmit()">
+      <label for="username">Nom d'utilisateur :</label>
+      <input
+        id="username"
+        name="username"
+        type="text"
+        [(ngModel)]="username"
+        placeholder="Ex : aminata"
+        required
+      />
+
+      <label for="password">Mot de passe :</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        [(ngModel)]="password"
+        placeholder="Votre mot de passe"
+        required
+      />
+
+      @if (errorMessage) {
+        <p class="error-msg">{{ errorMessage }}</p>
+      }
+
+      <button type="submit" class="btn-primary">Connexion</button>
+    </form>
+
+    <p class="switch-link">
+      Pas de compte ? <a routerLink="/register">Créer un compte</a>
+    </p>
+  </div>
+</div>

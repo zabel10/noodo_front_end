@@ -1,0 +1,131 @@
+.dash-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--noodo-navy);
+  color: var(--noodo-white);
+  padding: 12px 14px;
+  border-radius: var(--radius);
+}
+
+.brand-title {
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--noodo-orange);
+  letter-spacing: 0.5px;
+}
+
+.icon-btn {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--noodo-white);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn:active {
+  transform: scale(0.97);
+}
+
+.icon-emoji {
+  font-size: 1.45rem;
+}
+.fa-bell{
+  color: darkgoldenrod;
+}
+.badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--noodo-orange);
+  color: var(--noodo-navy);
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome-line {
+  font-size: 1rem;
+  color: var(--noodo-navy);
+  padding: 0 4px;
+}
+
+.grid-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.tile {
+  min-height: 152px;
+  border: 2px solid var(--noodo-navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.tile:active {
+  transform: scale(0.98);
+  border-color: var(--noodo-orange);
+}
+
+.tile-icon {
+  font-size: 2.3rem;
+}
+.fa-newspaper{
+  color:rgb(247, 200, 200);
+}
+.fa-chart-simple{
+  color: rgb(83, 83, 223);
+}
+.noeud-logo {
+  background: var(--noodo-navy);
+  color: var(--noodo-orange);
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--noodo-orange);
+}
+
+.tile-label {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--noodo-navy);
+}
+
+.logout-btn {
+  margin-top: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}

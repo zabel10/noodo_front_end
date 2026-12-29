@@ -1,0 +1,60 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.page-header h2 {
+  color: var(--noodo-navy);
+}
+
+.back-link {
+  color: var(--noodo-royal);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  color: var(--noodo-navy);
+  margin: 10px 0 4px;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+.msg-success {
+  color: var(--noodo-success);
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.msg-error {
+  color: var(--noodo-danger);
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.action-btn {
+  margin-top: 12px;
+}
+
+.btn-danger {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 14px;
+  background: var(--noodo-danger);
+  color: var(--noodo-white);
+  font-weight: 700;
+  cursor: pointer;
+}

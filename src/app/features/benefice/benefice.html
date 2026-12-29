@@ -1,0 +1,57 @@
+<div class="container-mobile">
+  <div class="card section-card">
+    <div class="page-header">
+      <h2>Bénéfice</h2>
+      <a routerLink="/dashboard" class="back-link">Retour</a>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn" [class.active]="period === 'week'" (click)="period = 'week'">
+        Semaine
+      </button>
+      <button type="button" class="tab-btn" [class.active]="period === 'month'" (click)="period = 'month'">
+        Mois
+      </button>
+    </div>
+  </div>
+
+  @let current = period === 'week' ? weekSummary : monthSummary;
+
+  <div class="card profit-card">
+    <div class="profit-label">Bénéfice net ({{ current.label }})</div>
+    <div class="profit-value" [class.positive]="current.profit >= 0" [class.negative]="current.profit < 0">
+      {{ current.profit | number:'1.0-0' }} FCFA
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="card">
+      <div class="stat-label">Acquis / Ventes</div>
+      <div class="stat-value sales-color">{{ current.sales | number:'1.0-0' }} FCFA</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Dépenses / Achats</div>
+      <div class="stat-value expenses-color">{{ current.expenses | number:'1.0-0' }} FCFA</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="chart-title">Comparaison rapide (Enregistrer)</h3>
+
+    <div class="bar-row">
+      <span>Acquis (Ventes)</span>
+      <strong>{{ current.sales | number:'1.0-0' }} F</strong>
+    </div>
+    <div class="bar-track">
+      <div class="bar-fill sales" [style.width.%]="barWidth(current.sales, current)"></div>
+    </div>
+
+    <div class="bar-row second-bar">
+      <span>Dépenses (Achats)</span>
+      <strong>{{ current.expenses | number:'1.0-0' }} F</strong>
+    </div>
+    <div class="bar-track">
+      <div class="bar-fill expenses" [style.width.%]="barWidth(current.expenses, current)"></div>
+    </div>
+  </div>
+</div>

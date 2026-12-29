@@ -1,0 +1,95 @@
+.section-card {
+  margin-bottom: 14px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.page-header h2 {
+  color: var(--noodo-navy);
+}
+
+.back-link {
+  color: var(--noodo-royal);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.choice-btn {
+  min-height: 56px;
+  border-radius: 12px;
+  border: 2px solid var(--noodo-navy);
+  background: var(--noodo-white);
+  color: var(--noodo-navy);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.choice-btn.active {
+  background: var(--noodo-orange);
+  border-color: var(--noodo-orange);
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  color: var(--noodo-navy);
+  margin: 10px 0 4px;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+.msg-success {
+  color: var(--noodo-success);
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.submit-btn {
+  margin-top: 14px;
+}
+
+.summary-card {
+  margin-bottom: 12px;
+  border-left: 5px solid var(--noodo-orange);
+}
+
+.record-card {
+  margin-bottom: 10px;
+}
+
+.record-head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  color: var(--noodo-navy);
+}
+
+.record-price {
+  margin-top: 4px;
+  font-weight: 700;
+  color: var(--noodo-orange);
+}
+
+.record-meta {
+  font-size: 0.9rem;
+  color: #4b5563;
+  margin-top: 4px;
+}

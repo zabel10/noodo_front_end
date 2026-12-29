@@ -1,0 +1,59 @@
+
+    <div class="container-mobile dash-page">
+  <header class="top-bar">
+    <button
+      type="button"
+      class="icon-btn"
+      aria-label="Profil utilisateur"
+      (click)="goTo('/profil')"
+    >
+      <span class="icon-emoji"><i class="fa-solid fa-user"></i></span>
+      <span class="sr-only">Profil</span>
+    </button>
+
+    <div class="brand-title">NOODO</div>
+
+    <button
+      type="button"
+      class="icon-btn"
+      aria-label="Notifications"
+      (click)="goTo('/notifications')"
+    >
+      <span class="icon-emoji"><i class="fa-solid fa-bell"></i></span>
+      @if (unreadCount > 0) {
+        <span class="badge">{{ unreadCount }}</span>
+      }
+    </button>
+  </header>
+
+  @if (user) {
+    <p class="welcome-line">Bonjour, <strong>{{ user.fullName }}</strong></p>
+  }
+
+  <main class="grid-tiles">
+    <button type="button" class="tile card" (click)="goTo('/enregistrer')">
+      <span class="tile-icon"><i class="fa-solid fa-newspaper"></i></span>
+      <span class="tile-label">Enregistrer</span>
+    </button>
+
+    <button type="button" class="tile card" (click)="goTo('/benefice')">
+      <span class="tile-icon"><i class="fa-regular fa-chart-simple"></i></span>
+      <span class="tile-label">Bénéfice (semaine/mois)</span>
+    </button>
+
+    <button type="button" class="tile card" (click)="goTo('/epargne-noeud')">
+      <div class="noeud-logo">NOODO</div>
+      <span class="tile-label">Épargne (Nœud)</span>
+    </button>
+
+    <button type="button" class="tile card" (click)="goTo('/historique')">
+      <span class="tile-icon"><i class="fa-regular fa-clock"></i></span>
+      <span class="tile-label">Historique</span>
+    </button>
+  </main>
+
+  <!-- <button type="button" class="btn-secondary logout-btn" (click)="logout()">
+    Se déconnecter
+  </button> -->
+</div>
+
